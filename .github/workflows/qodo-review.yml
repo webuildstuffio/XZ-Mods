@@ -1,4 +1,4 @@
-# Qodo AI Code Suggestions v3.9.4
+# Qodo AI Code Suggestions v3.9.5
 # Inline code suggestions only — the highest-value, lowest-noise output.
 # All config lives in webuildstuffio/pr-agent-settings/.pr_agent.toml (global)
 # and per-repo .pr_agent.toml (overrides). This workflow is intentionally minimal.
@@ -30,6 +30,16 @@
 # /review and /describe available via manual /command in PR comments.
 #
 # CHANGELOG:
+# v3.9.5: (Dec 4 2026) Jev repinned to jev-tag v2.4.1 /
+#          jev-action v1.3.1 in pr-agent-actions (built in
+#          pr-agent-settings#69, merged 477a056d; ported
+#          verbatim in pr-agent-actions#6; this pin is
+#          that merge commit). Instrumentation only: the
+#          marker now also persists the owner-decision,
+#          owner-mustdo and perf-risk winner probabilities
+#          (the 0.90 owner bar and the 0.70 perf bar become
+#          judgeable at a future recheck). No behaviour
+#          change. qodo-config pin unchanged.
 # v3.9.4: (Nov 21 2026) Jev repinned to jev-tag v2.4.0 /
 #          jev-action v1.3.0 in pr-agent-actions (built in
 #          pr-agent-settings#64, merged 7916d83e; ported
@@ -392,7 +402,7 @@ jobs:
           github_action_config.auto_improve: "true"
           github_action_config.auto_review: "false"
           github_action_config.auto_describe: "false"
-  # Jev tagging (jev-tag v2.4.0 / jev-action v1.3.0): Layer 1
+  # Jev tagging (jev-tag v2.4.1 / jev-action v1.3.1): Layer 1
   # rules + one Jev Decisions API request label the PR and its
   # linked issue, and request a Codex security review when the
   # band fires. Its own job since v3.6.1, never a step inside
@@ -444,7 +454,7 @@ jobs:
 
       - name: Tag PR
         id: jev
-        uses: webuildstuffio/pr-agent-actions/jev@7958fda931d33cdf38ab22184f57c23fbd085c1f
+        uses: webuildstuffio/pr-agent-actions/jev@9ce23b1c6085185e0cf40095ed83beedbf46e57e
         with:
           pr-number: ${{ github.event.pull_request.number }}
           mode: ${{ vars.JEV_TAG_MODE || 'apply' }}
