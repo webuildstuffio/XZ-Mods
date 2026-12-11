@@ -1,4 +1,4 @@
-# Qodo AI Code Suggestions v3.9.5
+# Qodo AI Code Suggestions v3.9.7
 # Inline code suggestions only — the highest-value, lowest-noise output.
 # All config lives in webuildstuffio/pr-agent-settings/.pr_agent.toml (global)
 # and per-repo .pr_agent.toml (overrides). This workflow is intentionally minimal.
@@ -30,6 +30,23 @@
 # /review and /describe available via manual /command in PR comments.
 #
 # CHANGELOG:
+# v3.9.7: (Dec 4 2026) Jev repinned to jev-tag v2.4.1 /
+#          jev-action v1.3.1 in pr-agent-actions (built in
+#          pr-agent-settings#69, merged 477a056d; ported
+#          verbatim in pr-agent-actions#6; this pin is
+#          that merge commit). Instrumentation only: the
+#          marker now also persists the owner-decision,
+#          owner-mustdo and perf-risk winner probabilities
+#          (the 0.90 owner bar and the 0.70 perf bar become
+#          judgeable at a future recheck). No behaviour
+#          change. qodo-config pin unchanged.
+# v3.9.6: (Nov 27 2026) The changes job checkout now sets
+#          fetch-depth: 0 so the dorny/paths-filter
+#          local-diff fallback can compute changed files
+#          when the GitHub API path fails (repo-review#764;
+#          the fix landed in repo-review's own copy on
+#          Nov 16 but never reached this SSOT copy). Qodo
+#          side otherwise unchanged.
 # v3.9.5: (Dec 4 2026) Jev repinned to jev-tag v2.4.1 /
 #          jev-action v1.3.1 in pr-agent-actions (built in
 #          pr-agent-settings#69, merged 477a056d; ported
@@ -190,6 +207,12 @@ jobs:
       code: ${{ steps.filter.outputs.code }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          # Full history: paths-filter's local-diff fallback
+          # (used when the GitHub API path fails) cannot
+          # compute changed files from a depth-1 checkout
+          # (repo-review#764).
+          fetch-depth: 0
       - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4
         id: filter
         with:
