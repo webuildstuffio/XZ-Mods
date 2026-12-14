@@ -180,7 +180,7 @@ name: Qodo AI Code Suggestions
 
 "on":
   pull_request:
-    types: [opened, reopened]
+    types: [opened, reopened, ready_for_review]
   issue_comment:
     types: [created]
   workflow_dispatch:
@@ -192,7 +192,7 @@ name: Qodo AI Code Suggestions
 
 concurrency:
   group: qodo-${{ github.event_name }}-${{ github.event.pull_request.number || github.event.issue.number || github.run_id }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name != 'pull_request' }}
 
 jobs:
   changes:
